@@ -1,10 +1,86 @@
-
 <!DOCTYPE html>
 <html lang="sq">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Votra</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <meta http-equiv="refresh" content="0;url=https://sites.google.com/view/votra/">
+    <meta name="theme-color" content="#100e11">
+
+    <title>VOTRA | Kërçovë</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #100e11;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        #votra-app {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #100e11;
+        }
+
+        #loading {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #100e11;
+            color: #f4c777;
+            font-size: 18px;
+            z-index: 10;
+        }
+
+        #loading.hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="loading">
+        Duke ngarkuar VOTRA...
+    </div>
+
+    <iframe
+        id="votra-app"
+        title="VOTRA Kërçovë"
+        src="https://script.google.com/macros/s/AKfycbzbcX3yU3OJRKrTofBlQbVIgCfC-NhQcrMP9mrMjflOk2T-VHiZKl5CxQN3Rx_Rw6astA/exec"
+        allow="fullscreen"
+        referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+
+    <script>
+        const iframe = document.getElementById("votra-app");
+        const loading = document.getElementById("loading");
+
+        iframe.addEventListener("load", function () {
+            loading.classList.add("hidden");
+        });
+
+        setTimeout(function () {
+            loading.classList.add("hidden");
+        }, 15000);
+    </script>
+
+</body>
+</html>
